@@ -1,12 +1,18 @@
-import { useGSAP } from '@gsap/react'
-import gsap from 'gsap'
-import { useEffect, useRef, useState } from 'react'
-import { Button } from './components/ui/button'
+"use client"
 
-const Demo = () => {
+import { useGSAP } from "@gsap/react"
+import gsap from "gsap"
+import { useEffect, useRef, useState } from "react"
+import { Button } from "@/components/ui/button"
+
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(useGSAP)
+}
+
+export function Demo() {
   const [play, setPlay] = useState(true)
 
-  const tlRef = useRef<GSAPTimeline | null>(null)
+  const tlRef = useRef<gsap.core.Timeline | null>(null)
   const ballRef = useRef<HTMLDivElement>(null)
   const shadowRef = useRef<HTMLDivElement>(null)
 
@@ -18,7 +24,7 @@ const Demo = () => {
 
       gsap.set(ball, {
         opacity: 1,
-        transformOrigin: '50% 100%',
+        transformOrigin: "50% 100%",
         yPercent: -200,
       })
 
@@ -31,7 +37,7 @@ const Demo = () => {
         .timeline({
           paused: true,
           defaults: {
-            ease: 'none',
+            ease: "none",
           },
         })
         .to(ball, {
@@ -45,7 +51,7 @@ const Demo = () => {
             scaleY: 0.5,
             duration: 0.2,
           },
-          '>-0.1'
+          ">-0.1"
         )
         .fromTo(
           shadow,
@@ -63,7 +69,7 @@ const Demo = () => {
 
       tlRef.current = gsap.timeline({ yoyo: true, repeat: -1 }).to(ballTl, {
         progress: 1,
-        ease: 'circ.inOut',
+        ease: "circ.inOut",
       })
 
       return () => {
@@ -87,39 +93,23 @@ const Demo = () => {
 
   return (
     <>
-      <div className="relative flex flex-col items-center justify-center w-full h-full">
+      <div className="relative flex h-full w-full flex-col items-center justify-center">
         <div
           ref={shadowRef}
-          style={{
-            opacity: 0,
-          }}
-          className="absolute h-[5%] aspect-[3.5] bg-black/35 rounded-[100%]"
+          style={{ opacity: 0 }}
+          className="absolute aspect-[3.5] h-[5%] rounded-[100%] bg-black/35"
         />
         <div
           ref={ballRef}
           style={{ opacity: 0 }}
-          className="absolute h-[10%] aspect-square bg-black rounded-full"
+          className="absolute aspect-square h-[10%] rounded-full bg-black"
         />
       </div>
-      <div className="fixed -translate-x-1/2 bottom-10 left-1/2">
-        <Button
-          onClick={() => {
-            setPlay((prev) => !prev)
-          }}
-        >
-          {play ? 'Pause' : 'Play'}
+      <div className="fixed bottom-10 left-1/2 -translate-x-1/2">
+        <Button onClick={() => setPlay((prev) => !prev)}>
+          {play ? "Pause" : "Play"}
         </Button>
       </div>
     </>
   )
 }
-
-function App() {
-  return (
-    <div className="flex items-center justify-center w-screen h-screen">
-      <Demo />
-    </div>
-  )
-}
-
-export default App
