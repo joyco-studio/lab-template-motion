@@ -3,6 +3,8 @@
 import { useSearchParams } from "next/navigation"
 import { Suspense } from "react"
 
+import { Logo } from "./logo"
+
 function HeaderInner() {
   const searchParams = useSearchParams()
   const isLab = searchParams.get("lab") === "true"
@@ -11,8 +13,7 @@ function HeaderInner() {
 
   return (
     <header className="fixed top-0 left-0 z-100 flex w-full p-6 mix-blend-difference pointer-events-none">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="w-[44px]" src="/joyco.svg" alt="Joyco" />
+      <Logo width={44} height={44} />
       <h1 className="sr-only">Joyco GSAP Lab Template</h1>
     </header>
   )
